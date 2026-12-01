@@ -5,7 +5,7 @@ export const SITE = {
   phone: "", // TODO: tracking number, e.g. "01698 000000"
   phoneIntl: "", // TODO: e.g. "+441698000000"
   email: "", // TODO
-  formAction: "https://formspree.io/f/xrppjavg", // shared Garden Rooms form; leads carry their page URL
+  formAction: "https://formspree.io/f/xjywnydy", // Motherwell garden rooms form
   ga4: "", // TODO
   lat: 55.7892,
   lng: -3.9915,
