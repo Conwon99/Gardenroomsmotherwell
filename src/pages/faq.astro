@@ -1,0 +1,40 @@
+---
+import Page from "../layouts/Page.astro";
+import Acc from "../components/Acc.astro";
+import QuoteSection from "../components/QuoteSection.astro";
+const crumbs = [{ name: "Home", url: "/" }, { name: "FAQ", url: "/faq/" }];
+const groups = [
+  { h: "Rules", items: [
+    { q: "Do I need planning permission for a garden room in Motherwell?", a: "Usually not. In Scotland, outbuildings are permitted development if they're no higher than 4m, no higher than 2.5m within 1m of a boundary, have eaves no higher than 3m, aren't in the front garden, and leave at least half the garden undeveloped. Conservation areas and listed buildings are stricter." },
+    { q: "Do I need a building warrant?", a: "Not usually for a detached, single-storey room up to 30m² beside a house that meets the distance conditions. A toilet, basin or shower, a floor area over 30m², or sleeping accommodation all mean a warrant is needed." },
+    { q: "Can someone live in a garden room?", a: "Not as a garden room. Living or sleeping accommodation is an annexe or a separate dwelling in planning terms. It needs planning permission and a building warrant." },
+  ] },
+  { h: "The build", items: [
+    { q: "Will it be warm in winter?", a: "Yes. Every room is insulated in the floor, walls and roof, with a vapour control layer, double glazing and a heater sized to the room." },
+    { q: "What sits underneath it?", a: "A concrete slab, ground screws or adjustable pads, chosen once we've seen your ground, slope and access." },
+    { q: "How long does it take?", a: "Most rooms take a week or two on site once the base is in. Rooms with plumbing, or ones needing a building warrant, take longer. You'll get a timeline with your quote." },
+    { q: "How does the power get there?", a: "Usually through armoured cable buried in a trench from your house's consumer unit to a small consumer unit in the room. It's tested and certified." },
+    { q: "My garden only has a narrow side path. Is that a problem?", a: "Usually not. Garden rooms are built on site from components rather than delivered in one piece, so most will go through a standard gate or path. Tell us about access and we'll check on the survey." },
+  ] },
+  { h: "Quotes", items: [
+    { q: "How much will it cost?", a: "It depends on size, glazing, cladding, the ground, electrics and any plumbing. We quote in writing, itemised, after a free survey. Our prices page explains what moves the number." },
+    { q: "Is the survey really free?", a: "Yes, and there's no obligation." },
+    { q: "Do you offer finance?", a: "Not at the moment. Tell us your budget and we'll suggest where the design can flex." },
+    { q: "Where do you work?", a: "Across North Lanarkshire, including Motherwell, Wishaw, Bellshill, Airdrie, Coatbridge, Shotts and the villages around them." },
+  ] },
+];
+const ld = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: groups.flatMap((g) => g.items).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }];
+---
+<Page title="Garden Room FAQ | Planning, Warrants & Building | Motherwell" desc="Answers to common questions about garden rooms in Motherwell and North Lanarkshire: planning permission, building warrants, winter use, foundations and quotes." crumbs={crumbs} ld={ld}>
+  <section class="sec">
+    <div class="container faqgrid">
+      <div>
+        <nav class="crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><span>FAQ</span></nav>
+        <h1 style="font-size:clamp(2.5rem,5vw,4.4rem)">Questions, answered</h1>
+        <p>Can't see yours? Ask it in the quote form and we'll reply either way.</p>
+      </div>
+      <div>{groups.map((g) => <div style="margin-bottom:2.5rem"><h2 style="font-size:1.6rem">{g.h}</h2><Acc items={g.items} /></div>)}</div>
+    </div>
+  </section>
+  <QuoteSection id="faq" />
+</Page>

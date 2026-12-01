@@ -1,0 +1,33 @@
+---
+import Page from "../layouts/Page.astro";
+import Img from "../components/Img.astro";
+import CtaCard from "../components/CtaCard.astro";
+import type { PhotoName } from "../data/photos";
+const crumbs = [{ name: "Home", url: "/" }, { name: "Projects", url: "/projects/" }];
+const items: { n: PhotoName; t: string; d: string }[] = [
+  { n: "glazing", t: "Full-height glazed room", d: "A glazed front across the full width, with cedar returns." },
+  { n: "office", t: "Garden office", d: "Anthracite sliding doors that open onto a paved patio." },
+  { n: "gym", t: "Garden gym", d: "Bifold doors folded fully back onto the deck." },
+  { n: "inside", t: "Finished interior", d: "Wood-effect floor, downlights and an electric panel heater." },
+  { n: "studio", t: "Composite-clad studio", d: "Low-maintenance grey composite with corner windows." },
+  { n: "steps", t: "Room on a raised deck", d: "French doors opening onto a deck with wide steps." },
+  { n: "deck", t: "Garden room with deck", d: "Cedar cladding, French doors and a deck at the front." },
+  { n: "twin", t: "Long cedar room", d: "Two pairs of French doors along one elevation." },
+];
+---
+<Page title="Garden Room Projects | Motherwell Garden Rooms" desc="Photos of finished garden rooms: offices, gyms and studios in cedar and composite, with sliding, bifold and French doors." crumbs={crumbs}>
+  <section class="sec" style="padding-bottom:2rem">
+    <div class="container split-head">
+      <div><nav class="crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><span>Projects</span></nav><h1 style="font-size:clamp(2.5rem,5vw,4.4rem)">Garden rooms we've built</h1></div>
+      <p>A selection of finished rooms, inside and out. We'll add more as new builds are finished.</p>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="container svc-cards">
+      {items.map((x, i) => (
+        <figure class="svc-card" style="margin:0"><Img n={x.n} eager={i < 3} sizes="(min-width: 1060px) 33vw, (min-width: 760px) 50vw, 100vw" /><figcaption class="tx"><h3>{x.t}</h3><p>{x.d}</p></figcaption></figure>
+      ))}
+    </div>
+  </section>
+  <CtaCard n="glazing" title="Like what you see?" />
+</Page>

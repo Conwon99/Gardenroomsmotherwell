@@ -1,0 +1,20 @@
+---
+import Img from "./Img.astro";
+import type { PhotoName } from "../data/photos";
+interface Props { crumbs: { name: string; url: string }[]; title: string; intro: string; n: PhotoName; chips?: string[] }
+const { crumbs, title, intro, n, chips = [] } = Astro.props;
+---
+<section class="phead">
+  <div class="container">
+    <div class="phead-card">
+      <div class="tx">
+        <nav class="crumbs" aria-label="Breadcrumb">{crumbs.map((c, i) => <>{i > 0 && <span aria-hidden="true">/</span>}{i < crumbs.length - 1 ? <a href={c.url}>{c.name}</a> : <span>{c.name}</span>}</>)}</nav>
+        <h1>{title}</h1>
+        <p class="lead">{intro}</p>
+        {chips.length > 0 && <div class="chiprow">{chips.map((c) => <span class="tag tag-light">{c}</span>)}</div>}
+        <div class="row"><a class="pill pill-sun" href="#quote">Get a free quote</a><a class="pill pill-line" href="/planning-permission/">Planning guide</a></div>
+      </div>
+      <div class="ph"><Img n={n} eager sizes="(min-width: 900px) 45vw, 100vw" /></div>
+    </div>
+  </div>
+</section>

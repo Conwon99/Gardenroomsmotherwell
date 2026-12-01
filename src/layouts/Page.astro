@@ -1,0 +1,79 @@
+---
+import "../styles/main.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { SITE, allTowns } from "../data/site";
+interface Props { title: string; desc: string; crumbs?: { name: string; url: string }[]; ld?: object[]; noindex?: boolean }
+const { title, desc, crumbs = [], ld = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const org = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": `${SITE.url}/#org`,
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  logo: `${SITE.url}/logo.png`,
+  image: `${SITE.url}/og-image.jpg`,
+  description: "Insulated garden rooms, garden offices, gyms and studios for homes in North Lanarkshire.",
+  ...(SITE.phoneIntl ? { telephone: SITE.phoneIntl } : {}),
+  geo: { "@type": "GeoCoordinates", latitude: SITE.lat, longitude: SITE.lng },
+  areaServed: allTowns.map((t) => ({ "@type": "Place", name: t })),
+};
+const bc = crumbs.length ? { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: new URL(c.url, SITE.url).href })) } : null;
+const blocks = [org, ...(bc ? [bc] : []), ...ld];
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="only light" />
+  <title>{title}</title>
+  <meta name="description" content={desc} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0d2b45" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={`${SITE.url}/og-image.jpg`} />
+  <meta property="og:locale" content="en_GB" />
+  <meta name="twitter:card" content="summary_large_image" />
+  {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
+  {SITE.ga4 && <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4}`}></script>}
+  {SITE.ga4 && <script is:inline define:vars={{ id: SITE.ga4 }}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',id);</script>}
+</head>
+<body>
+  <Nav />
+  <main id="content"><slot /></main>
+  <Footer />
+  <script>
+    for (const form of document.querySelectorAll<HTMLFormElement>(".js-form")) {
+      form.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const ok = form.querySelector(".fmsg.ok"), bad = form.querySelector(".fmsg.err");
+        ok?.classList.remove("show"); bad?.classList.remove("show");
+        const fd = new FormData(form);
+        fd.append("websiteUrl", location.href);
+        fd.append("form_location", form.dataset.where || "");
+        try {
+          const r = await fetch(form.action, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+          if (!r.ok) throw new Error();
+          form.reset(); ok?.classList.add("show");
+          (window as any).gtag?.("event", "generate_lead", { form_location: form.dataset.where });
+        } catch { bad?.classList.add("show"); }
+      });
+    }
+    for (const group of document.querySelectorAll<HTMLElement>("[data-tabs]")) {
+      const btns = group.querySelectorAll<HTMLButtonElement>("[role=tab]");
+      btns.forEach((b) => b.addEventListener("click", () => {
+        btns.forEach((x) => { x.setAttribute("aria-selected", String(x === b)); document.getElementById(x.getAttribute("aria-controls")!)!.hidden = x !== b; });
+      }));
+    }
+  </script>
+</body>
+</html>

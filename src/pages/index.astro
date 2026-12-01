@@ -1,0 +1,270 @@
+---
+import Page from "../layouts/Page.astro";
+import Img from "../components/Img.astro";
+import Acc from "../components/Acc.astro";
+import QuoteSection from "../components/QuoteSection.astro";
+import CtaCard from "../components/CtaCard.astro";
+import MapSvg from "../components/MapSvg.astro";
+import { towns } from "../data/site";
+
+const faqs = [
+  { q: "Do I need planning permission for a garden room in North Lanarkshire?", a: "Usually not. Most garden rooms are permitted development in Scotland if they're no higher than 4m, no higher than 2.5m within a metre of the boundary, have eaves no higher than 3m, and leave at least half your garden undeveloped. Front gardens, conservation areas and listed buildings have tighter rules. Our planning guide covers it." },
+  { q: "Do I need a building warrant?", a: "Not usually. A detached single-storey garden room up to 30m² beside a house normally doesn't need one, as long as it meets the distance conditions and has no toilet, basin or shower. It still has to be built to the building standards." },
+  { q: "Can I use it all year?", a: "Yes. Every room is insulated in the floor, walls and roof, with double glazing and heating sized to the room." },
+  { q: "How much does a garden room cost?", a: "It depends on size, glazing, cladding, the base and what goes inside. We give you a written, itemised quote after a free survey. Our prices page explains what moves the number." },
+  { q: "Which areas do you cover?", a: "Motherwell, Wishaw, Bellshill, Airdrie, Coatbridge, Shotts and the villages in between, across North Lanarkshire." },
+];
+const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+---
+<Page
+  title="Garden Rooms Motherwell | Insulated Garden Offices, Gyms & Studios"
+  desc="Insulated garden rooms designed and built in Motherwell, Wishaw, Bellshill and across North Lanarkshire. Garden offices, gyms and studios. Free survey and itemised quote."
+  ld={[faqLd]}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <Img n="glazing" eager sizes="100vw" cls="bg" />
+        <div class="blurside"></div>
+        <div class="divider" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <span class="badge">North Lanarkshire garden room builders</span>
+          <h1>Garden rooms in Motherwell.</h1>
+          <p class="lead">Insulated garden offices, gyms and studios for homes across North Lanarkshire. Surveyed, built and wired by one local team, and ready to use all year.</p>
+          <div class="row"><a class="pill pill-sun" href="#quote">Get a free quote</a><a class="pill pill-glass" href="/projects/">See our builds</a></div>
+          <p class="serving">⌖ Serving Motherwell, Wishaw, Bellshill, Airdrie, Coatbridge &amp; Shotts</p>
+        </div>
+      </div>
+      <div class="trustbar">
+        <div class="trust"><span class="ticon">✓</span><div><strong>Free site survey</strong>Measured and checked at your home</div></div>
+        <div class="trust"><span class="ticon">❄</span><div><strong>Fully insulated</strong>Floor, walls and roof as standard</div></div>
+        <div class="trust"><span class="ticon">§</span><div><strong>Rules checked</strong>Planning and warrants before you commit</div></div>
+        <div class="trust"><span class="ticon">⚡</span><div><strong>Certified electrics</strong>Power, lights and heating included</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <div class="split-head">
+        <h2>Every kind of garden room, one local team</h2>
+        <p>Offices, gyms, studios, family rooms. Every build starts from the same warm, dry structure and is fitted out for what you'll do in it.</p>
+      </div>
+      <div class="bento">
+        <a class="card card-photo big" href="/garden-offices/">
+          <Img n="office" sizes="(min-width: 900px) 58vw, 100vw" />
+          <div class="over">
+            <h3>Garden offices</h3>
+            <p>A proper room to work in, with wired internet, desk-height sockets and heating on a timer.</p>
+            <div class="tags"><span class="tag">Insulated</span><span class="tag">Data cable</span><span class="tag">Quiet</span></div>
+            <span class="more">Garden offices</span>
+          </div>
+        </a>
+        <div class="card card-side">
+          <div class="ph"><Img n="gym" sizes="(min-width: 900px) 18vw, 42vw" /></div>
+          <div class="tx"><h3>Garden gyms</h3><p>Reinforced floors, rubber matting and air that moves.</p><a class="more" href="/garden-gyms/">Garden gyms</a></div>
+        </div>
+        <div class="card card-side">
+          <div class="ph"><Img n="studio" sizes="(min-width: 900px) 18vw, 42vw" /></div>
+          <div class="tx"><h3>Garden studios</h3><p>Light, power and surfaces planned for art, music or crafts.</p><a class="more" href="/garden-studios/">Garden studios</a></div>
+        </div>
+      </div>
+      <div class="grid3">
+        <div class="card mini">
+          <h3>With a toilet or shower</h3>
+          <p>WC or shower rooms, with the drainage and the building warrant they need handled properly.</p>
+          <a class="more" href="/garden-rooms-with-toilet/">Toilets &amp; showers</a>
+        </div>
+        <div class="card mini">
+          <h3>Family &amp; hobby rooms</h3>
+          <p>Playrooms, dens, games rooms and split layouts with two rooms under one roof.</p>
+          <a class="more" href="/family-garden-rooms/">Family rooms</a>
+        </div>
+        <div class="card mini">
+          <h3>Insulated as standard</h3>
+          <p>What goes into a garden room that stays warm and dry through a Scottish winter.</p>
+          <a class="more" href="/insulated-garden-rooms/">How we insulate</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-tint">
+    <div class="container spec" data-tabs>
+      <div>
+        <h2>What every build includes</h2>
+        <p>No vague "from" prices. This is the standard spec, so you know what you're comparing.</p>
+        <div class="tabbtns" role="tablist">
+          <button class="tabbtn" role="tab" aria-selected="true" aria-controls="t1" id="b1">Structure <small>8 items</small></button>
+          <button class="tabbtn" role="tab" aria-selected="false" aria-controls="t2" id="b2">Power &amp; heat <small>7 items</small></button>
+          <button class="tabbtn" role="tab" aria-selected="false" aria-controls="t3" id="b3">Finish &amp; extras <small>8 items</small></button>
+        </div>
+      </div>
+      <div>
+        <div class="panel" id="t1" role="tabpanel" aria-labelledby="b1">
+          <h3>Structure</h3>
+          <table><thead><tr><th>Item</th><th>Standard</th></tr></thead><tbody>
+            <tr><td>Site survey and layout drawing</td><td><span class="chk">✓</span></td></tr>
+            <tr><td>Base matched to your ground (slab, screws or pads)</td><td><span class="chk">✓</span></td></tr>
+            <tr><td>Insulated floor</td><td><span class="chk">✓</span></td></tr>
+            <tr><td>Insulated walls with vapour control layer</td><td><span class="chk">✓</span></td></tr>
+            <tr><td>Insulated roof with rubber membrane</td><td><span class="chk">✓</span></td></tr>
+            <tr><td>Gutter and downpipe</td><td><span class="chk">✓</span></td></tr>
+            <tr><td>Double-glazed doors and windows</td><td><span class="chk">✓</span></td></tr>
+            <tr><td>Reinforced gym floor</td><td><span class="opt">Optional</span></td></tr>
+          </tbody></table>
+        </div>
+        <div class="panel" id="t2" role="tabpanel" aria-labelledby="b2" hidden>
+          <h3>Power &amp; heat</h3>
+          <table><thead><tr><th>Item</th><th>Standard</th></tr></thead><tbody>
+            <tr><td>Armoured cable from the house</td><td><span class="chk">✓</span></td></tr>
+            <tr><td>Consumer unit in the room</td><td><span class="chk">✓</span></td></tr>
+            <tr><td>Sockets and LED downlights</td><td><span class="chk">✓</span></td></tr>
+            <tr><td>Electric panel heater</td><td><span class="chk">✓</span></td></tr>
+            <tr><td>Testing and electrical certificate</td><td><span class="chk">✓</span></td></tr>
+            <tr><td>Data cable to the house</td><td><span class="opt">Recommended</span></td></tr>
+            <tr><td>Air-to-air heat pump</td><td><span class="opt">Optional</span></td></tr>
+          </tbody></table>
+        </div>
+        <div class="panel" id="t3" role="tabpanel" aria-labelledby="b3" hidden>
+          <h3>Finish &amp; extras</h3>
+          <table><thead><tr><th>Item</th><th>Standard</th></tr></thead><tbody>
+            <tr><td>Boarded and decorated interior</td><td><span class="chk">✓</span></td></tr>
+            <tr><td>Flooring of your choice</td><td><span class="chk">✓</span></td></tr>
+            <tr><td>Cedar, thermowood or composite cladding</td><td><span class="chk">✓</span></td></tr>
+            <tr><td>Side store with separate door</td><td><span class="opt">Optional</span></td></tr>
+            <tr><td>WC or shower room</td><td><span class="opt">Optional</span></td></tr>
+            <tr><td>Kitchenette</td><td><span class="opt">Optional</span></td></tr>
+            <tr><td>Decking and outside lights</td><td><span class="opt">Optional</span></td></tr>
+            <tr><td>Blinds</td><td><span class="opt">Optional</span></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <div class="split-head">
+        <h2>Three sizes. One standard of build.</h2>
+        <p>Pick a starting point and we'll tailor it to your garden. Every quote is written and itemised after a free survey.</p>
+      </div>
+      <div class="pkgs">
+        <div class="pkg">
+          <h3>Compact</h3>
+          <p>One-person offices, studios and hobby rooms.</p>
+          <div class="from">Up to 10m²</div>
+          <ul><li>Room for a desk and storage</li><li>Single or double doors</li><li>Fits most terraced and semi gardens</li><li>No building warrant needed*</li></ul>
+          <a class="pill pill-line" href="#quote">Get my quote</a>
+        </div>
+        <div class="pkg feature">
+          <span class="ribbon">Most asked for</span>
+          <h3>Standard</h3>
+          <p>Two-desk offices, home gyms and studios with room to move.</p>
+          <div class="from">10–20m²</div>
+          <ul><li>Sliding, bifold or French doors</li><li>Space for a rack or two desks</li><li>Optional side store</li><li>No building warrant needed*</li></ul>
+          <a class="pill pill-sun" href="#quote">Get my quote</a>
+        </div>
+        <div class="pkg">
+          <h3>Large</h3>
+          <p>Family rooms, split layouts and entertaining space.</p>
+          <div class="from">20–30m²</div>
+          <ul><li>Partitioned two-room layouts</li><li>Kitchenette option</li><li>Wide glazing onto a deck</li><li>No building warrant needed*</li></ul>
+          <a class="pill pill-line" href="#quote">Get my quote</a>
+        </div>
+      </div>
+      <p class="note">*Detached, single-storey rooms up to 30m² beside a house don't normally need a building warrant, provided they meet the distance conditions and contain no toilet, basin or shower. <a href="/building-warrants/">How building warrants work</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-navy">
+    <div class="container">
+      <div class="split-head">
+        <h2>Getting a quote takes two minutes</h2>
+        <p>No hard sell. Tell us what you're thinking and we'll take it from there.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="mock"><div class="mockcard"><div style="margin-bottom:.4rem">What's it for?</div><span class="chip on">Garden office</span><span class="chip">Gym</span><span class="chip">Studio</span><span class="chip on">10–20m²</span><span class="chip">Not sure</span></div></div>
+          <h3><span>1</span>Tell us the idea</h3>
+          <p>Use the form with a rough size and what the room is for. Photos of the garden help.</p>
+        </div>
+        <div class="step">
+          <div class="mock"><div class="mockcard"><div class="line"><span>Access</span><span>Side gate ✓</span></div><div class="line"><span>Ground</span><span>Level ✓</span></div><div class="line"><span>Power run</span><span>14m</span></div><div class="line"><span>Boundary</span><span>1.2m</span></div></div></div>
+          <h3><span>2</span>Free site survey</h3>
+          <p>We measure up and check access, ground, boundaries and the route for power.</p>
+        </div>
+        <div class="step">
+          <div class="mock"><div class="mockcard"><div class="line"><span>Layout drawing</span><span>✓</span></div><div class="line"><span>Itemised quote</span><span>✓</span></div><div class="line"><span>Planning check</span><span>✓</span></div><div class="line"><span>Warrant needed?</span><span>No</span></div></div></div>
+          <h3><span>3</span>Design, quote, build</h3>
+          <p>A layout and a written quote, then the base, build, electrics and finish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container split-head" style="margin-bottom:2rem">
+      <h2>Garden rooms we've built</h2>
+      <p>Offices, gyms and studios with cedar and composite cladding. <a href="/projects/">See all projects</a></p>
+    </div>
+    <div class="strip">
+      <figure><Img n="deck" sizes="380px" /><figcaption>Garden room &amp; deck</figcaption></figure>
+      <figure><Img n="gym" sizes="380px" /><figcaption>Garden gym</figcaption></figure>
+      <figure><Img n="inside" sizes="380px" /><figcaption>Finished interior</figcaption></figure>
+      <figure><Img n="steps" sizes="380px" /><figcaption>Raised deck &amp; steps</figcaption></figure>
+      <figure><Img n="studio" sizes="380px" /><figcaption>Composite studio</figcaption></figure>
+      <figure><Img n="twin" sizes="380px" /><figcaption>Two-door cedar room</figcaption></figure>
+      <figure><Img n="office" sizes="380px" /><figcaption>Garden office</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec sec-tint">
+    <div class="container about">
+      <Img n="steps" sizes="(min-width: 900px) 40vw, 100vw" />
+      <div>
+        <h2>Built for how Scottish gardens actually are</h2>
+        <p>Sloping plots, clay that holds water, narrow side paths and neighbours a metre away. Gardens in Motherwell and Wishaw rarely look like the brochure, so we design around what's really there.</p>
+        <p class="quote">The parts of a garden room that matter most are the ones you'll never see once it's finished.</p>
+        <p>That's why every room is insulated top to bottom with a proper vapour barrier, sits on a base chosen for your ground and has certified electrics. Then it's finished the way you want it.</p>
+        <div class="facts">
+          <div><strong>2.5m</strong><span>max height within 1m of a boundary</span></div>
+          <div><strong>50%</strong><span>of the garden must stay undeveloped</span></div>
+          <div><strong>30m²</strong><span>usual building warrant threshold</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container local">
+      <div>
+        <h2>Local to North Lanarkshire</h2>
+        <p>We build across North Lanarkshire, from Motherwell and Wishaw out to Shotts and up to Airdrie and Coatbridge.</p>
+        <div class="chips-label">Motherwell &amp; Wishaw</div>
+        <div class="chips">{towns.core.map((t) => <span>{t}</span>)}</div>
+        <div class="chips-label">Monklands</div>
+        <div class="chips">{towns.monklands.map((t) => <span>{t}</span>)}</div>
+        <div class="chips-label">East</div>
+        <div class="chips">{towns.east.map((t) => <span>{t}</span>)}</div>
+        <div class="callout">Not on the list? Send us your postcode and we'll tell you straight away whether we can reach you.</div>
+      </div>
+      <div class="mapcard"><MapSvg /></div>
+    </div>
+  </section>
+
+  <QuoteSection id="home" />
+
+  <section class="sec">
+    <div class="container faqgrid">
+      <div>
+        <h2>Questions, answered</h2>
+        <p>The things people ask before they book a survey.</p>
+        <div class="help"><strong style="color:var(--ink)">Still not sure?</strong><p style="margin:.4rem 0 1rem;font-size:.95rem">Send us a quick message and we'll answer it, whether or not you go ahead.</p><a class="pill pill-navy" href="/contact/">Ask a question</a></div>
+      </div>
+      <Acc items={faqs} />
+    </div>
+  </section>
+
+  <CtaCard />
+</Page>

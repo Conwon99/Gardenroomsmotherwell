@@ -1,0 +1,57 @@
+---
+import Page from "../layouts/Page.astro";
+import Head from "../components/Head.astro";
+import Acc from "../components/Acc.astro";
+import Img from "../components/Img.astro";
+import QuoteSection from "../components/QuoteSection.astro";
+import { services, type Service } from "../data/services";
+import { SITE } from "../data/site";
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { service: s.path.replaceAll("/", "") }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const crumbs = [{ name: "Home", url: "/" }, { name: s.short, url: s.path }];
+const others = services.filter((o) => o.path !== s.path);
+const ld = [
+  { "@context": "https://schema.org", "@type": "Service", name: s.short, serviceType: s.short, description: s.metaDesc, areaServed: { "@type": "AdministrativeArea", name: "North Lanarkshire" }, provider: { "@id": `${SITE.url}/#org` } },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: s.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+];
+const mid = Math.ceil(s.blocks.length / 2);
+const inlinePhoto = (["inside", "deck", "steps", "studio", "office", "twin"] as const).find((p) => p !== s.photo)!;
+---
+<Page title={s.metaTitle} desc={s.metaDesc} crumbs={crumbs} ld={ld}>
+  <Head crumbs={crumbs} title={s.h1} intro={s.intro} n={s.photo} chips={s.chips} />
+  <section class="sec">
+    <div class="container article">
+      <article class="prose">
+        {s.blocks.map((b, i) => (
+          <>
+            <h2>{b.title}</h2>
+            {b.text.map((t) => <p>{t}</p>)}
+            {b.list && <ul>{b.list.map((l) => <li>{l}</li>)}</ul>}
+            {i === mid - 1 && <figure><Img n={inlinePhoto} sizes="(min-width: 980px) 760px, 100vw" /></figure>}
+          </>
+        ))}
+        {s.chips.some((c) => c.includes("*")) && <p class="note">*Detached, single-storey rooms up to 30m² beside a house don't normally need a building warrant if they meet the distance conditions and contain no toilet, basin or shower. See <a href="/building-warrants/">building warrants</a>.</p>}
+      </article>
+      <aside class="side">
+        <div class="sidecard dark">
+          <h3>Included in your quote</h3>
+          <ul>{s.includes.map((x) => <li>{x}</li>)}</ul>
+          <a class="pill pill-sun" href="#quote" style="width:100%">Book a free survey</a>
+        </div>
+        <div class="sidecard">
+          <h3 style="font-size:1.15rem">Other garden rooms</h3>
+          <ul class="plain">{others.map((o) => <li><a class="more" href={o.path}>{o.short}</a></li>)}</ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="sec sec-tint">
+    <div class="container faqgrid">
+      <div><h2>{s.short}: your questions</h2><p>Short answers to what people ask most. More in our <a href="/faq/">FAQ</a>.</p></div>
+      <Acc items={s.faqs} />
+    </div>
+  </section>
+  <QuoteSection id={`svc-${s.path.replaceAll("/", "")}`} />
+</Page>

@@ -1,0 +1,19 @@
+---
+import QuoteForm from "./QuoteForm.astro";
+import { SITE, tel } from "../data/site";
+interface Props { id: string; heading?: string }
+const { id, heading = "Get your free quote" } = Astro.props;
+---
+<section class="sec sec-navy" id="quote">
+  <div class="container quote-grid">
+    <div>
+      <h2>{heading}</h2>
+      <p style="max-width:40ch">Tell us a little about your garden and what the room is for. We'll come out, measure up and send you a written, itemised quote.</p>
+      {SITE.phone && <div class="contact-item"><span class="ticon">☎</span><div><strong>Call</strong><a href={tel} style="color:#c7d6e4">{SITE.phone}</a></div></div>}
+      <div class="contact-item"><span class="ticon">✓</span><div><strong>Free site survey</strong>Across Motherwell, Wishaw and North Lanarkshire</div></div>
+      <div class="contact-item"><span class="ticon">£</span><div><strong>Written, itemised quote</strong>So you can compare it line by line</div></div>
+      <div class="guarantee"><strong>Planning and warrants checked up front.</strong> We check your plot against the permitted development limits, and tell you if a building warrant applies, before you commit.</div>
+    </div>
+    <QuoteForm id={id} />
+  </div>
+</section>

@@ -1,0 +1,63 @@
+---
+import Page from "../layouts/Page.astro";
+import Head from "../components/Head.astro";
+import Acc from "../components/Acc.astro";
+import Img from "../components/Img.astro";
+import QuoteSection from "../components/QuoteSection.astro";
+const crumbs = [{ name: "Home", url: "/" }, { name: "Planning permission", url: "/planning-permission/" }];
+const faqs = [
+  { q: "Can I get written confirmation that I don't need planning permission?", a: "Yes. You can apply to North Lanarkshire Council for a Certificate of Lawfulness of Proposed Use or Development. It's optional, but it gives you certainty and is useful when you sell." },
+  { q: "Does my existing shed count?", a: "Yes. The rule that at least half the garden stays undeveloped counts everything already built in the garden, as well as the new room." },
+  { q: "Can the garden room go in my front garden?", a: "Not under permitted development. Outbuildings in a front garden, or in a side garden facing a road, need planning permission." },
+  { q: "I'm in a conservation area. What changes?", a: "The rules for outbuildings are much tighter in conservation areas and for listed buildings, and you'll often need permission. Check with the council's planning team before designing." },
+];
+const ld = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }];
+---
+<Page title="Garden Room Planning Permission in Scotland | Motherwell & North Lanarkshire Guide" desc="Do you need planning permission for a garden room in Motherwell? Scotland's permitted development rules for outbuildings: height, the 1m boundary rule, garden coverage and when to ask the council." crumbs={crumbs} ld={ld}>
+  <Head crumbs={crumbs} title="Planning permission for garden rooms in Scotland" intro="Most garden rooms in North Lanarkshire don't need a planning application. Here are the rules that decide whether yours is one of them, in plain English." n="deck" />
+  <section class="sec">
+    <div class="container article">
+      <article class="prose">
+        <div class="warn">This is a general guide to Scotland's householder permitted development rules, not advice about your particular property. Check with North Lanarkshire Council if you're unsure.</div>
+        <h2>Permitted development for outbuildings</h2>
+        <p>In Scotland, householders can build certain things without applying for planning permission. Garden rooms, sheds and summerhouses come under Class 3A, which covers buildings in your garden used for purposes incidental to the house: working, exercising, hobbies, storage.</p>
+        <p>If your garden room meets the limits below and your home still has its permitted development rights, you don't need to apply.</p>
+        <h2>The limits</h2>
+        <table class="rules">
+          <thead><tr><th>Rule</th><th>Limit</th></tr></thead>
+          <tbody>
+            <tr><td>Overall height</td><td>No higher than 4m at the highest point.</td></tr>
+            <tr><td>Near a boundary</td><td>Any part within 1m of the boundary must be no higher than 2.5m.</td></tr>
+            <tr><td>Eaves</td><td>No higher than 3m.</td></tr>
+            <tr><td>Garden coverage</td><td>At least half the garden must stay undeveloped.</td></tr>
+            <tr><td>Position</td><td>Not in the front garden, or in a side garden facing a road.</td></tr>
+            <tr><td>Use</td><td>Incidental to the house. Not a separate home and not somewhere to live.</td></tr>
+          </tbody>
+        </table>
+        <p>The 2.5m-within-1m rule shapes most of our designs. In a typical Motherwell or Wishaw back garden, the room wants to sit near the back or side fence to keep the lawn. A low mono-pitch or flat roof keeps the whole building under 2.5m so it can sit close to the boundary.</p>
+        <figure><Img n="studio" sizes="(min-width: 980px) 760px, 100vw" /></figure>
+        <h2>Conservation areas and listed buildings</h2>
+        <p>Permitted development rights for outbuildings are much more restricted in conservation areas and within the grounds of listed buildings. If your home is in one, expect to need planning permission, and possibly listed building consent too. North Lanarkshire Council publishes its conservation areas, and Historic Environment Scotland lists listed buildings.</p>
+        <h2>Has your house lost its rights?</h2>
+        <p>Some homes, especially on newer estates, have had permitted development rights removed by a condition on the original planning permission. Flats don't have the same rights as houses. Check your property's planning history if you're unsure.</p>
+        <h2>When the use changes the answer</h2>
+        <ul>
+          <li><strong>Home office, gym or hobby room</strong> for your household: normally fine.</li>
+          <li><strong>Customers or staff visiting:</strong> may be a business use that needs permission.</li>
+          <li><strong>Sleeping or living in it:</strong> that's an annexe or a separate dwelling, not an outbuilding, and needs permission.</li>
+        </ul>
+        <h2>Planning isn't the only check</h2>
+        <p>Building standards are separate. Even if you don't need planning permission, you may need a building warrant, especially if the room has a toilet or shower or is over 30m². Read our <a href="/building-warrants/">building warrants guide</a>.</p>
+      </article>
+      <aside class="side">
+        <div class="sidecard dark">
+          <h3>Quick checklist</h3>
+          <ul><li>Behind the house, not facing a road?</li><li>Within 1m of a fence? Keep it 2.5m or under</li><li>Under 4m tall, eaves under 3m?</li><li>Half the garden still free?</li><li>Not in a conservation area?</li></ul>
+          <a class="pill pill-sun" href="#quote" style="width:100%">Ask us to check</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="sec sec-tint"><div class="container faqgrid"><div><h2>Planning questions</h2></div><Acc items={faqs} /></div></section>
+  <QuoteSection id="planning" />
+</Page>

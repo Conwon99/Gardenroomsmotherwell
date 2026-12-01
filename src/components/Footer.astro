@@ -1,0 +1,42 @@
+---
+import { SITE, tel, towns } from "../data/site";
+import { services } from "../data/services";
+---
+<footer class="foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="/"><img src="/mark.svg" alt="" width="34" height="34" />motherwell garden rooms</a>
+        <p style="margin-top:1rem;max-width:34ch;font-size:.95rem">Insulated garden rooms for homes in Motherwell, Wishaw and across North Lanarkshire.</p>
+      </div>
+      <div>
+        <h4>Garden rooms</h4>
+        <ul>{services.map((s) => <li><a href={s.path}>{s.short}</a></li>)}</ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/planning-permission/">Planning permission</a></li>
+          <li><a href="/building-warrants/">Building warrants</a></li>
+          <li><a href="/garden-room-prices/">Prices</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          {SITE.phone && <li><a href={tel}>{SITE.phone}</a></li>}
+          {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+          <li><a href="/contact/">Request a quote</a></li>
+          <li>{towns.core.slice(0, 4).join(" · ")}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© {new Date().getFullYear()} {SITE.name}</span>
+      <span><a href="/privacy/">Privacy</a></span>
+    </div>
+    <div class="wordmark" aria-hidden="true">motherwell</div>
+  </div>
+</footer>

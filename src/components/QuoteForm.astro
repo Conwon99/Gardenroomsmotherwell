@@ -1,0 +1,29 @@
+---
+import { SITE } from "../data/site";
+interface Props { id: string }
+const { id } = Astro.props;
+const types = ["Garden office", "Garden gym", "Studio", "Family room", "Not sure"];
+const sizes = ["Under 10m²", "10–20m²", "20–30m²", "Over 30m²", "Not sure"];
+---
+<form class="formcard js-form" action={SITE.formAction} method="POST" data-where={id}>
+  <h3>Your garden room, in a minute</h3>
+  <input type="hidden" name="_subject" value={`Quote request – ${SITE.name}`} />
+  <input type="hidden" name="site" value={SITE.name} />
+  <div class="hp" aria-hidden="true"><input name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+  <span class="fl">What's it for?</span>
+  <div class="choice">{types.map((t, i) => <label><input type="radio" name="room_type" value={t} checked={i === 0} /><span>{t}</span></label>)}</div>
+  <span class="fl">Rough size</span>
+  <div class="choice">{sizes.map((t, i) => <label><input type="radio" name="size" value={t} checked={i === 4} /><span>{t}</span></label>)}</div>
+  <div class="f2">
+    <div><label class="fl" for={`n-${id}`}>Name</label><input class="inp" id={`n-${id}`} name="name" autocomplete="name" required placeholder="First and last name" /></div>
+    <div><label class="fl" for={`p-${id}`}>Phone</label><input class="inp" id={`p-${id}`} name="phone" type="tel" autocomplete="tel" required placeholder="07…" /></div>
+    <div><label class="fl" for={`e-${id}`}>Email</label><input class="inp" id={`e-${id}`} name="email" type="email" autocomplete="email" required placeholder="you@example.com" /></div>
+    <div><label class="fl" for={`pc-${id}`}>Postcode</label><input class="inp" id={`pc-${id}`} name="postcode" autocomplete="postal-code" required placeholder="ML1" /></div>
+  </div>
+  <label class="fl" for={`m-${id}`}>Anything we should know?</label>
+  <textarea class="inp" id={`m-${id}`} name="message" rows="3" placeholder="Where it would go, access, anything you need inside"></textarea>
+  <button class="pill pill-sun" type="submit" style="width:100%">Send my quote request</button>
+  <p class="fine">We'll reply to book a free survey. Your details are only used for this enquiry. <a href="/privacy/">Privacy</a></p>
+  <div class="fmsg ok" role="status">Thanks, that's come through. We'll be in touch shortly to book your survey.</div>
+  <div class="fmsg err" role="alert">That didn't send. Please try again in a moment.</div>
+</form>

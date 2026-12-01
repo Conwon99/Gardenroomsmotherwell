@@ -1,0 +1,57 @@
+---
+import Page from "../layouts/Page.astro";
+import Head from "../components/Head.astro";
+import Img from "../components/Img.astro";
+import QuoteSection from "../components/QuoteSection.astro";
+const crumbs = [{ name: "Home", url: "/" }, { name: "Prices", url: "/garden-room-prices/" }];
+---
+<Page title="Garden Room Prices Motherwell | What a Garden Room Costs & Why" desc="What decides the price of a garden room in Motherwell and North Lanarkshire: size, glazing, cladding, ground, electrics and plumbing. How to compare quotes and where to save." crumbs={crumbs}>
+  <Head crumbs={crumbs} title="What does a garden room cost?" intro="Honest answer: it depends on six things. Here's what they are, how they move the price, and how to compare quotes properly." n="twin" />
+  <section class="sec">
+    <div class="container article">
+      <article class="prose">
+        <h2>Why there's no price list here</h2>
+        <p>Two identical rooms can cost very different amounts to build. One might go on a flat lawn beside the back door. The other might sit at the bottom of a sloping garden with a 30m cable run and access only through the house. A price list either hides that difference or adds it back later as extras. We'd rather see the garden and give you one written figure.</p>
+        <h2>The six things that set the price</h2>
+        <h3>1. Size</h3>
+        <p>Bigger costs more, but not in a straight line. Electrics, doors and set-up costs don't grow with the floor area, so the price per square metre usually comes down as the room gets bigger.</p>
+        <h3>2. Glazing</h3>
+        <p>Doors and windows are often the largest single item after the structure. A wall of sliding or bifold glass costs much more than French doors and a window.</p>
+        <h3>3. Cladding</h3>
+        <p>Composite and thermally modified timber cost more upfront than cedar profiles, but need less looking after. A popular middle route is premium cladding on the front and a simpler finish on the sides nobody sees.</p>
+        <h3>4. Ground and access</h3>
+        <p>Flat, firm ground with good access is the cheapest case. Slopes, wet clay, roots, and spoil that has to be carried out through the house all add time. Ground screws can save money on awkward plots.</p>
+        <h3>5. Electrics and heating</h3>
+        <p>The length of the cable run, whether your house's consumer unit needs upgrading, and the heating you choose all count. A heat pump costs more to fit than a panel heater but less to run.</p>
+        <h3>6. Plumbing</h3>
+        <p>A toilet or shower adds water, drainage and a water heater, and in Scotland a building warrant too. It's the biggest optional extra.</p>
+        <figure><Img n="steps" sizes="(min-width: 980px) 760px, 100vw" /></figure>
+        <h2>Comparing quotes</h2>
+        <p>Check every quote says what's included:</p>
+        <ul>
+          <li>The base, and what type</li>
+          <li>Insulation in the floor, walls and roof</li>
+          <li>A vapour control layer</li>
+          <li>Roof finish, gutter and downpipe</li>
+          <li>The power supply from the house, with certificate</li>
+          <li>Heating</li>
+          <li>Internal finish, decoration and flooring</li>
+          <li>Removing spoil and waste</li>
+          <li>Building warrant fees, if a warrant applies</li>
+        </ul>
+        <p>A cheaper quote that leaves out the cable, the flooring and the decorating isn't cheaper once you add them back.</p>
+        <h2>Where to save, and where not to</h2>
+        <p><strong>Save:</strong> keep the footprint tight, use fewer but larger glazed units, put premium cladding on the front only, decorate yourself, and site the room closer to the house.</p>
+        <p><strong>Don't save:</strong> insulation, the vapour barrier, the roof membrane and the base. They're hidden once the room is finished and expensive to fix later.</p>
+      </article>
+      <aside class="side">
+        <div class="sidecard dark">
+          <h3>Get a real number</h3>
+          <p style="font-size:.95rem">A free survey and a written, itemised quote for your garden. No obligation.</p>
+          <a class="pill pill-sun" href="#quote" style="width:100%">Request a quote</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <QuoteSection id="prices" />
+</Page>

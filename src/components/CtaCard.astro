@@ -1,0 +1,19 @@
+---
+import Img from "./Img.astro";
+import type { PhotoName } from "../data/photos";
+interface Props { n?: PhotoName; title?: string }
+const { n = "deck", title = "Your garden room starts with one message" } = Astro.props;
+---
+<section class="sec" style="padding-top:0">
+  <div class="container">
+    <div class="ctacard">
+      <Img n={n} sizes="100vw" />
+      <div class="shade"></div>
+      <div class="tx">
+        <h2>{title}</h2>
+        <p>Free survey, an itemised quote and a straight answer on planning. No obligation.</p>
+        <div class="row"><a class="pill pill-sun" href="/contact/">Get a free quote</a><a class="pill pill-glass" href="/projects/">See projects</a></div>
+      </div>
+    </div>
+  </div>
+</section>

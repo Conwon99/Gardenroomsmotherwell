@@ -1,0 +1,39 @@
+---
+import { SITE, tel } from "../data/site";
+import { services } from "../data/services";
+const here = Astro.url.pathname;
+const on = (p: string) => (here === p ? "page" : undefined);
+---
+<a class="skip" href="#content">Skip to content</a>
+<header class="nav">
+  <div class="container nav-in">
+    <a class="logo" href="/"><img src="/mark.svg" alt="" width="34" height="34" />motherwell garden rooms</a>
+    <ul class="links">
+      <li class="dd"><a href="/garden-offices/">Garden rooms</a>
+        <ul class="dd-menu">{services.map((s) => <li><a href={s.path} aria-current={on(s.path)}>{s.short}</a></li>)}</ul>
+      </li>
+      <li><a href="/garden-room-prices/" aria-current={on("/garden-room-prices/")}>Prices</a></li>
+      <li><a href="/planning-permission/" aria-current={on("/planning-permission/")}>Planning</a></li>
+      <li><a href="/building-warrants/" aria-current={on("/building-warrants/")}>Building warrants</a></li>
+      <li><a href="/projects/" aria-current={on("/projects/")}>Projects</a></li>
+      <li><a href="/faq/" aria-current={on("/faq/")}>FAQ</a></li>
+    </ul>
+    <div class="row nav-cta">
+      {SITE.phone && <a href={tel} style="font-weight:600;text-decoration:none">{SITE.phone}</a>}
+      <a class="pill pill-sun" href="/contact/">Free quote</a>
+    </div>
+    <details class="burger">
+      <summary>Menu</summary>
+      <nav class="burger-panel" aria-label="Mobile">
+        {services.map((s) => <a class="sub" href={s.path}>{s.short}</a>)}
+        <a href="/garden-room-prices/">Prices</a>
+        <a href="/planning-permission/">Planning permission</a>
+        <a href="/building-warrants/">Building warrants</a>
+        <a href="/projects/">Projects</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/contact/">Contact</a>
+        <p style="margin-top:1rem"><a class="pill pill-sun" href="/contact/" style="border:0">Get a free quote</a></p>
+      </nav>
+    </details>
+  </div>
+</header>

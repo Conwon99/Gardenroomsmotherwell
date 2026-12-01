@@ -1,0 +1,15 @@
+---
+import Page from "../layouts/Page.astro";
+import QuoteSection from "../components/QuoteSection.astro";
+const crumbs = [{ name: "Home", url: "/" }, { name: "Contact", url: "/contact/" }];
+---
+<Page title="Contact & Free Quote | Motherwell Garden Rooms" desc="Request a free garden room survey and itemised quote in Motherwell, Wishaw, Bellshill or anywhere in North Lanarkshire." crumbs={crumbs}>
+  <section class="sec" style="padding-bottom:2.5rem">
+    <div class="container">
+      <nav class="crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><span>Contact</span></nav>
+      <h1 style="font-size:clamp(2.5rem,5vw,4.4rem);max-width:14ch">Let's look at your garden</h1>
+      <p class="lead" style="max-width:52ch">Fill in the form and we'll get back to you to arrange a free survey. If you have photos of the garden, mention it and we'll ask for them when we reply.</p>
+    </div>
+  </section>
+  <QuoteSection id="contact" heading="Request your free quote" />
+</Page>

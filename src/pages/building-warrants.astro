@@ -1,0 +1,42 @@
+---
+import Page from "../layouts/Page.astro";
+import Head from "../components/Head.astro";
+import QuoteSection from "../components/QuoteSection.astro";
+const crumbs = [{ name: "Home", url: "/" }, { name: "Building warrants", url: "/building-warrants/" }];
+---
+<Page title="Do Garden Rooms Need a Building Warrant in Scotland? | Motherwell Guide" desc="When a garden room in Scotland needs a building warrant: the 8m² and 30m² thresholds, distances from the house and boundary, and why a toilet or shower changes everything." crumbs={crumbs}>
+  <Head crumbs={crumbs} title="Building warrants and garden rooms" intro="Planning permission is about whether you can build. A building warrant is about how it's built. Most garden rooms don't need one, but a few details change that." n="inside" />
+  <section class="sec">
+    <div class="container article">
+      <article class="prose">
+        <h2>The short version</h2>
+        <table class="rules">
+          <thead><tr><th>Your garden room</th><th>Building warrant?</th></tr></thead>
+          <tbody>
+            <tr><td>Up to 8m²</td><td>Normally exempt from the building regulations.</td></tr>
+            <tr><td>Over 8m² and up to 30m², single storey, detached, beside a house</td><td>Not normally needed. It must still meet the building standards, and the distance conditions apply.</td></tr>
+            <tr><td>Contains a toilet, basin or shower</td><td>Needed.</td></tr>
+            <tr><td>Over 30m²</td><td>Needed.</td></tr>
+            <tr><td>Used for sleeping or living in</td><td>Needed, and usually planning permission too.</td></tr>
+          </tbody>
+        </table>
+        <h2>The distance conditions</h2>
+        <p>For a room between 8m² and 30m², the no-warrant route depends on where it sits. A room within 1m of the house only qualifies if it's also at least 1m from any boundary. In practice, we look at the distances to the house and the fences on the survey and position the room to suit.</p>
+        <h2>Why a toilet changes things</h2>
+        <p>The exemption for small garden buildings doesn't cover a building with a sanitary facility in it, such as a WC, wash basin or shower. So a garden room with a toilet needs a building warrant from North Lanarkshire Council's building standards team before work starts, whatever its size. See <a href="/garden-rooms-with-toilet/">garden rooms with a toilet or shower</a> for how we handle it.</p>
+        <h2>No warrant doesn't mean no standards</h2>
+        <p>Even when a warrant isn't needed, the work still has to meet the building regulations. We build every room as if it were being inspected: insulated, with a vapour control layer, safety glass where it's needed and certified electrics. It also helps when you sell, because buyers' solicitors ask about outbuildings.</p>
+        <h2>If you do need a warrant</h2>
+        <p>A warrant means drawings, an application to the council and inspections during the build. It adds time and fees, but it's routine. We'll tell you at quote stage if your design needs one and build it into the programme and the price.</p>
+      </article>
+      <aside class="side">
+        <div class="sidecard dark">
+          <h3>At a glance</h3>
+          <ul><li>Up to 8m²: exempt</li><li>8–30m²: usually no warrant</li><li>Toilet or shower: warrant</li><li>Over 30m²: warrant</li><li>Sleeping in it: warrant</li></ul>
+          <a class="pill pill-sun" href="#quote" style="width:100%">Talk to us</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <QuoteSection id="warrants" />
+</Page>

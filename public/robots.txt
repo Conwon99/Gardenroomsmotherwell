@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gardenroomsmotherwell.co.uk/sitemap.xml
