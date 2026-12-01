@@ -10,11 +10,11 @@ import { services } from "../data/services";
         <p style="margin-top:1rem;max-width:34ch;font-size:.95rem">Insulated garden rooms for homes in Motherwell, Wishaw and across North Lanarkshire.</p>
       </div>
       <div>
-        <h4>Garden rooms</h4>
+        <p class="fh">Garden rooms</p>
         <ul>{services.map((s) => <li><a href={s.path}>{s.short}</a></li>)}</ul>
       </div>
       <div>
-        <h4>Guides</h4>
+        <p class="fh">Guides</p>
         <ul>
           <li><a href="/planning-permission/">Planning permission</a></li>
           <li><a href="/building-warrants/">Building warrants</a></li>
@@ -24,7 +24,7 @@ import { services } from "../data/services";
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <p class="fh">Contact</p>
         <ul>
           {SITE.phone && <li><a href={tel}>{SITE.phone}</a></li>}
           {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}

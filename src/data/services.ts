@@ -19,9 +19,9 @@ export const services: Service[] = [
   {
     path: "/garden-offices/",
     short: "Garden offices",
-    metaTitle: "Garden Offices Motherwell | Insulated Home Offices | North Lanarkshire",
+    metaTitle: "Garden Offices Motherwell | Insulated Home Offices",
     metaDesc:
-      "Insulated garden offices built in Motherwell, Wishaw, Bellshill and across North Lanarkshire. Wired for power and internet, warm all winter. Free survey and fixed quote.",
+      "Insulated garden offices built in Motherwell, Wishaw, Bellshill and across North Lanarkshire. Wired for power and internet. Free survey and quote.",
     h1: "A garden office you'll actually want to work in",
     intro:
       "Two minutes' walk from the back door, with a door that shuts. We design and build insulated garden offices for people across North Lanarkshire who are done with working at the kitchen table.",
@@ -67,7 +67,7 @@ export const services: Service[] = [
   {
     path: "/garden-gyms/",
     short: "Garden gyms",
-    metaTitle: "Garden Gyms Motherwell | Home Gym Buildings | North Lanarkshire",
+    metaTitle: "Garden Gyms Motherwell | Home Gym Garden Buildings",
     metaDesc:
       "Garden gyms in Motherwell and North Lanarkshire with reinforced floors, ventilation and headroom for racks. Train at home all year. Free survey.",
     h1: "A home gym at the end of the garden",
@@ -157,7 +157,7 @@ export const services: Service[] = [
   {
     path: "/garden-rooms-with-toilet/",
     short: "With toilet or shower",
-    metaTitle: "Garden Rooms With Toilet or Shower | Motherwell | Building Warrants Explained",
+    metaTitle: "Garden Rooms With Toilet or Shower | Motherwell",
     metaDesc:
       "Garden rooms with a WC or shower room in Motherwell and North Lanarkshire. Drainage, hot water and the building warrant that sanitary facilities bring.",
     h1: "Garden rooms with a toilet or shower room",
@@ -202,7 +202,7 @@ export const services: Service[] = [
   {
     path: "/insulated-garden-rooms/",
     short: "Insulated garden rooms",
-    metaTitle: "Insulated Garden Rooms Motherwell | Year-Round Garden Buildings",
+    metaTitle: "Insulated Garden Rooms Motherwell | Use All Year",
     metaDesc:
       "What makes a garden room usable all year in Scotland: insulation, vapour control, glazing, roofing and heating. Built in Motherwell and North Lanarkshire.",
     h1: "Insulated garden rooms for Scottish winters",
@@ -246,7 +246,7 @@ export const services: Service[] = [
   {
     path: "/family-garden-rooms/",
     short: "Family & hobby rooms",
-    metaTitle: "Family Garden Rooms Motherwell | Playrooms, Dens & Entertaining Space",
+    metaTitle: "Family Garden Rooms Motherwell | Playrooms & Dens",
     metaDesc:
       "Garden playrooms, teenage dens, games rooms and entertaining spaces in Motherwell and North Lanarkshire. Larger and split-layout garden rooms.",
     h1: "More room for the whole household",

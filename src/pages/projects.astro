@@ -23,6 +23,7 @@ const items: { n: PhotoName; t: string; d: string }[] = [
     </div>
   </section>
   <section class="sec" style="padding-top:0">
+    <div class="container" style="margin-bottom:2rem"><h2>Recent garden room builds</h2><p style="max-width:44rem">Every room in these photos sits on a base chosen for the ground, is insulated in the floor, walls and roof, and has certified electrics. What changes from job to job is the cladding, the glazing and how the inside is fitted out. Ask us on your site visit about rooms like the one you have in mind.</p></div>
     <div class="container svc-cards">
       {items.map((x, i) => (
         <figure class="svc-card" style="margin:0"><Img n={x.n} eager={i < 3} sizes="(min-width: 1060px) 33vw, (min-width: 760px) 50vw, 100vw" /><figcaption class="tx"><h3>{x.t}</h3><p>{x.d}</p></figcaption></figure>

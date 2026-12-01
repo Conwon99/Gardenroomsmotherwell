@@ -6,4 +6,4 @@ const p = photo[n];
 const w = Math.min(p.w, 1400);
 const h = Math.round((p.h * w) / p.w);
 ---
-<img class={cls} src={`/img/${p.src}-1400.webp`} srcset={`/img/${p.src}-700.webp 700w, /img/${p.src}-1400.webp ${w}w`} sizes={sizes} width={w} height={h} alt={p.alt} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async" />
+<img class={cls} src={`/img/${p.src}-1400.webp`} srcset={`/img/${p.src}-480.webp 480w, /img/${p.src}-700.webp 700w, /img/${p.src}-1400.webp ${w}w`} sizes={sizes} width={w} height={h} alt={p.alt} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async" />

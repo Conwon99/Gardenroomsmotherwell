@@ -17,8 +17,8 @@ const faqs = [
 const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
 ---
 <Page
-  title="Garden Rooms Motherwell | Insulated Garden Offices, Gyms & Studios"
-  desc="Insulated garden rooms designed and built in Motherwell, Wishaw, Bellshill and across North Lanarkshire. Garden offices, gyms and studios. Free survey and itemised quote."
+  title="Garden Rooms Motherwell | Insulated Garden Offices & Gyms"
+  desc="Insulated garden rooms built in Motherwell, Wishaw, Bellshill and across North Lanarkshire: garden offices, gyms and studios. Free survey and quote."
   ld={[faqLd]}
 >
   <section class="hero">
@@ -208,7 +208,7 @@ const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity
       <h2>Garden rooms we've built</h2>
       <p>Offices, gyms and studios with cedar and composite cladding. <a href="/projects/">See all projects</a></p>
     </div>
-    <div class="strip">
+    <div class="strip" tabindex="0" role="region" aria-label="Project photos, scroll sideways">
       <figure><Img n="deck" sizes="380px" /><figcaption>Garden room &amp; deck</figcaption></figure>
       <figure><Img n="gym" sizes="380px" /><figcaption>Garden gym</figcaption></figure>
       <figure><Img n="inside" sizes="380px" /><figcaption>Finished interior</figcaption></figure>
