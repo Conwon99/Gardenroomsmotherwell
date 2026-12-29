@@ -1,4 +1,5 @@
 ---
+import ProjectGallery from "../components/ProjectGallery.astro";
 import Page from "../layouts/Page.astro";
 import Img from "../components/Img.astro";
 import CtaCard from "../components/CtaCard.astro";
@@ -30,5 +31,6 @@ const items: { n: PhotoName; t: string; d: string }[] = [
       ))}
     </div>
   </section>
+  <ProjectGallery layout="strip" theme={{"bg": "var(--tint)", "text": "var(--body)", "head": "var(--navy)", "rad": "var(--r-md)", "hw": "600"}} />
   <CtaCard n="glazing" title="Like what you see?" />
 </Page>
